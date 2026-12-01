@@ -171,7 +171,7 @@ await CapgoLLM.setModel({
 });
 ```
 
-**Requirements:** Android API 26+, Android 14 (API 34)+ with AICore for agent previews, Kotlin 2.3+ in the plugin when enabled. See Google's device support list for Gemini Nano model versions.
+**Requirements:** Android API 26+, Android 14 (API 34)+ with AICore for agent previews, Kotlin 2.3+ when enabled: the app must declare `classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0'` in its top-level `buildscript` block, because AGP 9.4.1 otherwise brings Kotlin 2.2.10 and the agent sources cannot read the Kotlin 2.4 metadata of genai-agent. See Google's device support list for Gemini Nano model versions.
 
 **Fallback:** If `genai-agent` is not included, `androidGeminiBackend: 'agent'` fails model load with a clear error. Use `androidGeminiBackend: 'prompt'` (default) or omit the field for the existing Prompt API path.
 

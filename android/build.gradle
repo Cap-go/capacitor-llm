@@ -36,7 +36,10 @@ buildscript {
         classpath 'com.android.tools.build:gradle:9.4.1'
         // AGP 9 compiles Kotlin with its built-in Kotlin support, using the Kotlin Gradle plugin on this classpath.
         // genai-agent 1.0.0-alpha1 ships Kotlin 2.4 metadata, which the AGP 9.4.1 default Kotlin cannot read, so the
-        // Kotlin Gradle plugin stays pinned to 2.3.0 here (no kotlin-android plugin is applied, AGP 9 built-in Kotlin).
+        // Kotlin Gradle plugin is declared as 2.3.0 here (no kotlin-android plugin is applied, AGP 9 built-in Kotlin).
+        // This only applies when this project is built standalone. In a consumer app, Gradle loads the root buildscript
+        // classpath first, so apps that set capacitorLLM.genaiAgent.include=true must declare
+        // org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0 in their top-level buildscript (see the README).
         classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0'
     }
 }
