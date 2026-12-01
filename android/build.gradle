@@ -18,10 +18,10 @@ def genaiAgentDependencyTypeFlag = (
 ).toString()
 
 ext {
-    junitVersion = project.hasProperty('junitVersion') ? rootProject.ext.junitVersion : '4.13.2'
-    androidxAppCompatVersion = project.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.7.1'
-    androidxJunitVersion = project.hasProperty('androidxJunitVersion') ? rootProject.ext.androidxJunitVersion : '1.3.0'
-    androidxEspressoCoreVersion = project.hasProperty('androidxEspressoCoreVersion') ? rootProject.ext.androidxEspressoCoreVersion : '3.7.0'
+    junitVersion = rootProject.hasProperty('junitVersion') ? rootProject.ext.junitVersion : '4.13.2'
+    androidxAppCompatVersion = rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'
+    androidxJunitVersion = rootProject.hasProperty('androidxJunitVersion') ? rootProject.ext.androidxJunitVersion : '1.3.0'
+    androidxEspressoCoreVersion = rootProject.hasProperty('androidxEspressoCoreVersion') ? rootProject.ext.androidxEspressoCoreVersion : '3.7.0'
 
     includeGenaiAgent = includeGenaiAgentFlag
     genaiAgentDependencyType = genaiAgentDependencyTypeFlag
@@ -33,16 +33,14 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'com.android.tools.build:gradle:9.4.1'
         // Kotlin is only applied when the opt-in genai-agent is enabled. genai-agent 1.0.0-alpha1 ships
         // Kotlin 2.4 metadata, which the official Capacitor Kotlin (2.2.20) cannot read, so this stays on 2.3.0.
-        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0'
     }
 }
 
 if (includeGenaiAgentFlag == 'true') {
-    apply plugin: 'org.jetbrains.kotlin.android'
-}
+    }
 
 apply plugin: 'com.android.library'
 
@@ -54,16 +52,16 @@ if (includeGenaiAgentFlag == 'true') {
     }
 }
 
-def configuredMinSdk = project.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 24
+def configuredMinSdk = rootProject.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
 // genai-agent:1.0.0-alpha1 requires API 26 when linked as implementation; keep API 24 when the agent is disabled.
 def effectiveMinSdk = includeGenaiAgentFlag == 'true' ? Math.max(configuredMinSdk, 26) : configuredMinSdk
 
 android {
     namespace = "ee.forgr.capgo_llm"
-    compileSdk = project.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 36
+    compileSdk = rootProject.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 37
     defaultConfig {
+        consumerProguardFiles "proguard-rules.pro"
         minSdkVersion effectiveMinSdk
-        targetSdkVersion project.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 36
         versionCode 1
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
