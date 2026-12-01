@@ -16,8 +16,7 @@ let package = Package(
         .package(name: "CapacitorHaptics", path: "../../../node_modules/.bun/@capacitor+haptics@9.0.0+2e013bd82127cb03/node_modules/@capacitor/haptics"),
         .package(name: "CapacitorKeyboard", path: "../../../node_modules/.bun/@capacitor+keyboard@9.0.0+2e013bd82127cb03/node_modules/@capacitor/keyboard"),
         .package(name: "CapacitorStatusBar", path: "../../../node_modules/.bun/@capacitor+status-bar@9.0.2+2e013bd82127cb03/node_modules/@capacitor/status-bar"),
-        .package(name: "CapgoCapacitorLlm", path: "../../../node_modules/.bun/@capgo+capacitor-llm@file+..+5dd4215c7003e680/node_modules/@capgo/capacitor-llm"),
-        .package(name: "CapgoCapacitorUpdater", path: "../../../node_modules/.bun/@capgo+capacitor-updater@8.54.2+2e013bd82127cb03/node_modules/@capgo/capacitor-updater")
+        .package(name: "CapgoCapacitorLlm", path: "../../../node_modules/.bun/@capgo+capacitor-llm@file+..+5dd4215c7003e680/node_modules/@capgo/capacitor-llm")
     ],
     targets: [
         .target(
@@ -28,8 +27,7 @@ let package = Package(
                 .product(name: "CapacitorHaptics", package: "CapacitorHaptics"),
                 .product(name: "CapacitorKeyboard", package: "CapacitorKeyboard"),
                 .product(name: "CapacitorStatusBar", package: "CapacitorStatusBar"),
-                .product(name: "CapgoCapacitorLlm", package: "CapgoCapacitorLlm"),
-                .product(name: "CapgoCapacitorUpdater", package: "CapgoCapacitorUpdater")
+                .product(name: "CapgoCapacitorLlm", package: "CapgoCapacitorLlm")
             ]
         )
     ]
