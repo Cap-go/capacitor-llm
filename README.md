@@ -52,12 +52,26 @@ The most complete plugin docs are available at [capgo.app/docs/plugins/llm](http
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
-| v8.*.*         | v8.*.*                  | ✅         |
+| v9.*.* | v9.*.* | ✅ |
+| v8.*.* | v8.*.* | On demand |
 | v7.*.*         | v7.*.*                  | On demand  |
 | v6.*.*         | v6.*.*                  | ❌         |
 | v5.*.*         | v5.*.*                  | ❌         |
 
 > **Note:** The plugin major version follows the Capacitor major version. Use the version that matches your Capacitor installation.
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-llm` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-llm@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
 
 ## Installation
 
@@ -157,7 +171,7 @@ await CapgoLLM.setModel({
 });
 ```
 
-**Requirements:** Android API 26+, Android 14 (API 34)+ with AICore for agent previews, Kotlin 2.3+ in the plugin when enabled. See Google's device support list for Gemini Nano model versions.
+**Requirements:** Android API 26+, Android 14 (API 34)+ with AICore for agent previews, Kotlin 2.3+ when enabled: the app must declare `classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0'` in its top-level `buildscript` block, because AGP 9.4.1 otherwise brings Kotlin 2.2.10 and the agent sources cannot read the Kotlin 2.4 metadata of genai-agent. See Google's device support list for Gemini Nano model versions.
 
 **Fallback:** If `genai-agent` is not included, `androidGeminiBackend: 'agent'` fails model load with a clear error. Use `androidGeminiBackend: 'prompt'` (default) or omit the field for the existing Prompt API path.
 
