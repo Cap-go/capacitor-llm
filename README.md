@@ -1,13 +1,15 @@
-# @capgo/capacitor-llm
+# Capacitor LLM Plugin: On-Device Language Models
 
 Run large language models on the device from your Capacitor app: Apple Intelligence on iOS, Gemini Nano or LiteRT-LM on Android, and Gemma web models in the browser. Private and free per request.
+
+`@capgo/capacitor-llm` is a Capacitor plugin for iOS, Android and Web, usable in Ionic and plain Capacitor apps.
 
 <a href="https://capgo.app/?ref=plugin_llm"><img src="https://capgo.app/readme-banner.svg?repo=Cap-go/capacitor-llm" alt="Capgo - Build Capacitor apps with AI, ship updates instantly" /></a>
 
 <div align="center">
   <p><b>Capgo</b>: push fixes to your Capacitor users in minutes, build signed iOS and Android apps without a Mac, and roll back in one click.</p>
   <h2><a href="https://capgo.app/register/?ref=plugin_llm">➡️ Get started for free</a></h2>
-  <p>14-day unlimited free trial. No credit card required</p>
+  <p>14-day free trial. No credit card required</p>
 </div>
 
 > 🤖 **Building with an AI coding agent?** Install [Capgo skills](https://capgo.app/skills/?ref=plugin_llm) so Claude Code, Codex, Cursor, Copilot, or Gemini CLI know how to install and use `@capgo/capacitor-llm` in your Capacitor app: `npx skills add Cap-go/capgo-skills`. Then ask your agent: *"Add @capgo/capacitor-llm to my Capacitor app and wire it up."* [Agent setup guides](https://capgo.app/agents/?ref=plugin_llm) · [Hosted MCP](https://capgo.app/docs/ai/mcp/?ref=plugin_llm)
@@ -46,9 +48,11 @@ Current platform strategy:
 
 ## Documentation
 
-The most complete plugin docs are available at [capgo.app/docs/plugins/llm](https://capgo.app/docs/plugins/llm/).
+Read the full [Capacitor LLM plugin documentation](https://capgo.app/docs/plugins/llm/) on the Capgo docs, or start with the [Capacitor LLM getting started guide](https://capgo.app/docs/plugins/llm/getting-started/).
 
-## Compatibility
+<a id="compatibility"></a>
+
+## Capacitor version compatibility
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
@@ -60,20 +64,9 @@ The most complete plugin docs are available at [capgo.app/docs/plugins/llm](http
 
 > **Note:** The plugin major version follows the Capacitor major version. Use the version that matches your Capacitor installation.
 
-## Migrating from v8 to v9
+<a id="installation"></a>
 
-v9 of `@capgo/capacitor-llm` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
-
-```bash
-npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-llm@^9.0.0
-npx cap sync
-```
-
-Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
-
-No plugin API was removed: the JavaScript API of v9 is the same as v8.
-
-## Installation
+## Install the Capacitor LLM plugin
 
 ```bash
 npm install @capgo/capacitor-llm
@@ -259,6 +252,21 @@ await CapgoLLM.sendMessage({
 - CocoaPods builds on iOS should use Apple Intelligence or the legacy MediaPipe `.task` compatibility path.
 - Web uses Gemma 4 `*-web.task` artifacts through `@mediapipe/tasks-genai`.
 - Apple Intelligence remains the preferred default on iOS where available.
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-llm` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-llm@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+No plugin API was removed: the JavaScript API of v9 is the same as v8.
+
+## Capacitor LLM plugin API
 
 <docgen-index>
 
