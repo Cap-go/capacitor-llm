@@ -17,7 +17,7 @@ import MediaPipeTasksGenAI
 
 @objc(LLMPlugin)
 public class LLMPlugin: CAPPlugin, CAPBridgedPlugin {
-    private let pluginVersion: String = "9.0.1"
+    private let pluginVersion: String = "9.0.2"
     private let liteRtTopP: Float = 0.95
 
     public let identifier = "LLMPlugin"
